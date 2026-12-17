@@ -1,0 +1,41 @@
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+  backend:
+    image: rekacold/kittygram_backend:latest # Качаем с Docker Hub
+    env_file: .env
+    volumes:
+      - static:/static
+      - media:/app/media
+    depends_on:
+      - db
+  frontend:
+    image: rekacold/kittygram_frontend:latest  # Качаем с Docker Hub
+    env_file: .env
+    command: cp -r /app/build/. /static/
+    volumes:
+      - static:/static
+    depends_on:
+      - backend
+  gateway:
+    image: rekacold/kittygram_gateway:latest  # Качаем с Docker Hub
+    env_file: .env
+    volumes:
+      - static:/static/
+      - media:/media
+    ports:
+      - 9000:80
+    depends_on:
+      - backend
+      - frontend
+    restart: on-failure
+
+

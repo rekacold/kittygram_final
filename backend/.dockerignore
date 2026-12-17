@@ -1,0 +1,18 @@
+# venv
+venv/
+.venv/
+
+# .git
+.git/
+
+# локальная БД
+db.sqlite3
+
+# IDE
+.idea/
+.vscode/
+
+# переменные окружения
+.env
+.env.*
+!.env.example
