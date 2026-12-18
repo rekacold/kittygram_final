@@ -1,13 +1,9 @@
 name: Main Kittygram workflow
     
-on:
-  push:
-    branches:
-      - main
+on: push
         
 jobs:
   tests:
-    # Разворачиваем окружение:  
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -18,9 +14,6 @@ jobs:
           POSTGRES_DB: kittygram
         ports:
           - 5432:5432
-        # Эта конструкция описывает проверку готовности сервиса postgres
-        # Если её не будет, то тесты могут запуститься раньше, чем сервер PostgreSQL
-        # В результате тесты опять решат, что базы нет, — и упадут
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
     steps:
     # Копируем код проекта
@@ -47,8 +40,8 @@ jobs:
         POSTGRES_DB: kittygram
         # Сервер БД запущен в Docker, но его порт проброшен на хост
         # Поэтому подключаемся к 127.0.0.1:5432
-        POSTGRES_HOST: 127.0.0.1
-        POSTGRES_PORT: 5432
+        DB_HOST: 127.0.0.1
+        DB_PORT: 5432
       # Вызываем flake8 и указываем ему,
       # что нужно проверить файлы только в папке backend/
       run: |
@@ -144,7 +137,8 @@ jobs:
       # Дождёмся билда всех образов Kittygram
       - build_and_push_to_docker_hub
       - build_frontend_and_push_to_docker_hub
-      - build_gateway_and_push_to_docker_hub  
+      - build_gateway_and_push_to_docker_hub
+    if: github.ref == 'refs/heads/main'  
     steps:
       - name: Checkout repo
         uses: actions/checkout@v3

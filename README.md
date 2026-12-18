@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐱 Kittygram
+# Kittygram
 
 **Веб-приложение для публикации фотографий котов и информации о них**
 
@@ -18,35 +18,35 @@
 
 ---
 
-## 📑 Содержание
+## Содержание
 
-- [Описание](#-описание)
-- [Возможности](#-возможности)
-- [Стек](#-стек)
-- [Архитектура](#-архитектура)
+- [Описание](#описание)
+- [Возможности](#возможности)
+- [Стек](#стек)
+- [Архитектура](#архитектура)
 - [Запуск локально](#-запуск-локально)
-- [Переменные окружения](#-переменные-окружения)
-- [Деплой на сервер](#-деплой-на-сервер)
+- [Переменные окружения](#переменные-окружения)
+- [Деплой на сервер](#деплой-на-сервер)
 - [CI/CD](#-cicd)
 - [Telegram-уведомления](#-telegram-уведомления)
 - [Автор](#-автор)
 
 ---
 
-## 📝 Описание
+## Описание
 
 **Kittygram** — веб-приложение для публикации фотографий котов и информации о них. Пользователи добавляют записи о питомцах (имя, окраска, достижения), загружают фото и просматривают чужие публикации.
 
-## ✨ Возможности
+## Возможности
 
-- 🔐 Регистрация и авторизация пользователей
-- 🐈 Добавление записей о котах: имя, окраска, достижения, фото
-- 📸 Загрузка фотографий питомцев
-- 📰 Лента публикаций и просмотр чужих записей
-- 🔌 REST API (Django REST Framework + Djoser)
-- ⚙️ Админ-панель Django
+- Регистрация и авторизация пользователей
+- Добавление записей о котах: имя, окраска, достижения, фото
+- Загрузка фотографий питомцев
+- Лента публикаций и просмотр чужих записей
+- REST API (Django REST Framework + Djoser)
+- Админ-панель Django
 
-## 🛠 Стек
+## Стек
 
 | Слой | Технологии |
 |---|---|
@@ -56,7 +56,7 @@
 | **Инфраструктура** | Docker · Docker Compose · Nginx 1.22 |
 | **CI/CD** | GitHub Actions · Docker Hub · Telegram Bot API |
 
-## 🏗 Архитектура
+## Архитектура
 
 ```
         ┌─────────────────────────────────────────────────────────┐
@@ -65,8 +65,8 @@
                                      │ HTTPS :443
                                      ▼
         ┌─────────────────────────────────────────────────────────┐
-        │   Хостовый Nginx (Ubuntu) — Terminator SSL (Let's Encrypt)│
-        │   proxy_pass → 127.0.0.1:9000                            │
+        │  Хостовый Nginx (Ubuntu) — терминирует SSL              │
+        │  proxy_pass → 127.0.0.1:9000                            │
         └────────────────────────────┬────────────────────────────┘
                                      │ HTTP :9000
                                      ▼
@@ -106,8 +106,8 @@ docker compose exec backend python manage.py collectstatic --noinput
 docker compose exec backend cp -r /app/collected_static/. /static/static/
 ```
 
-> 🌐 Приложение: **http://localhost:9000**  
-> ⚙️ Админка: **http://localhost:9000/admin/**
+> Приложение: **http://localhost:9000**  
+> Админка: **http://localhost:9000/admin/**
 
 ### Без Docker (только backend)
 
@@ -119,9 +119,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-> 💡 Для запуска без Docker нужна доступная PostgreSQL: в `.env` задайте `POSTGRES_HOST=127.0.0.1`.
+> Для запуска без Docker нужна доступная PostgreSQL: в `.env` задайте `POSTGRES_HOST=127.0.0.1`.
 
-## 🔧 Переменные окружения
+## Переменные окружения
 
 Скопируйте `.env.example` → `.env` и заполните:
 
@@ -137,7 +137,7 @@ python manage.py runserver
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | доверенные origin'ы для CSRF | `https://kittycombo.duckdns.org` |
 
 <details>
-<summary>📋 Пример <code>.env</code> для продакшена</summary>
+<summary>Пример <code>.env</code> для продакшена</summary>
 
 ```env
 POSTGRES_DB=kittygram
@@ -152,7 +152,7 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://kittycombo.duckdns.org
 
 </details>
 
-## 🌍 Деплой на сервер
+## Деплой на сервер
 
 ### 1. Подготовка сервера (один раз)
 
@@ -206,12 +206,12 @@ Workflow: **`.github/workflows/main.yml`**. Триггер — `push` в `main`.
 
 | # | Job | Что делает |
 |---|---|---|
-| 1 | 🧪 `tests` | `flake8 backend/`, `manage.py test`, `npm test` |
-| 2 | 🐳 `build_and_push_*` | Сборка и пуш образов `backend`, `frontend`, `gateway` в Docker Hub |
-| 3 | 🚀 `deploy` | `scp` compose → сервер, `ssh`: `pull`, `up -d`, `migrate`, `collectstatic`, `cp` в volume |
-| 4 | 📨 `send_message` | Уведомление в Telegram |
+| 1 | `tests` | `flake8 backend/`, `manage.py test`, `npm test` |
+| 2 | `build_and_push_*` | Сборка и пуш образов `backend`, `frontend`, `gateway` в Docker Hub |
+| 3 | `deploy` | `scp` compose → сервер, `ssh`: `pull`, `up -d`, `migrate`, `collectstatic`, `cp` в volume |
+| 4 | `send_message` | Уведомление в Telegram |
 
-### 🔐 GitHub Secrets
+### GitHub Secrets
 
 | Секрет | Значение |
 |---|---|
@@ -233,26 +233,26 @@ Workflow: **`.github/workflows/main.yml`**. Триггер — `push` в `main`.
 
 > После успешного деплоя в Telegram приходит **«Деплой успешно выполнен!»**
 
-## 📂 Структура проекта
+## Структура проекта
 
 ```
 kittygram_final/
-├── .github/workflows/main.yml     # 🔁 CI/CD
-├── backend/                       # 🐍 Django + DRF
+├── .github/workflows/main.yml     # CI/CD
+├── backend/                       # Django + DRF
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   └── kittygram_backend/
-├── frontend/                      # ⚛️ React
+├── frontend/                      # React
 │   ├── Dockerfile
 │   └── src/
-├── nginx/                         # 🌐 gateway (nginx)
+├── nginx/                         # gateway (nginx)
 │   ├── Dockerfile
 │   └── nginx.conf
-├── docker-compose.yml             # 🏠 локальный запуск (build)
-├── docker-compose.production.yml  # ☁️ деплой (pull с Docker Hub)
-├── .env.example                   # 📋 шаблон переменных
-├── tests.yml                      # ✅ данные для ревью
-└── kittygram_workflow.yml         # 📄 копия main.yml
+├── docker-compose.yml             # локальный запуск (build)
+├── docker-compose.production.yml  # деплой (pull с Docker Hub)
+├── .env.example                   # шаблон переменных
+├── tests.yml                      # данные для ревью
+└── kittygram_workflow.yml         # копия main.yml
 ```
 
 ---
@@ -261,8 +261,8 @@ kittygram_final/
 
 ### 👨‍💻 Автор
 
-**rekdcold** — [github.com/rekacold](https://github.com/rekacold)
+**rekacold** — [github.com/rekacold](https://github.com/rekacold)
 
-🐾 Сделано с любовью к котам
+Сделано с любовью к котам
 
 </div>
