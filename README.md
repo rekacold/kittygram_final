@@ -97,7 +97,7 @@
 ### Docker (рекомендуется)
 
 ```bash
-git clone git@github.com:Nergal-19/kittygram_final.git
+git clone git@github.com:rekacold/kittygram_final.git
 cd kittygram_final
 cp .env.example .env
 docker compose up -d
