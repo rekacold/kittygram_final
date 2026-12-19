@@ -1,6 +1,0 @@
-DB_NAME=kittygram
-DB_USER=kittygram_user
-DB_PASSWORD=kittygram_password
-DB_HOST=db
-DB_PORT=5432
-DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,kittycombo.duckdns.org
